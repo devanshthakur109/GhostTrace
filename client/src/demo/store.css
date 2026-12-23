@@ -1,0 +1,55 @@
+* {box-sizing:border-box}
+:root {font-family:system-ui,sans-serif;color:#1b1c21;background:#fcfcfb;font-size:14px}
+body,h1,p {margin:0}
+body {padding:0 clamp(14px,4.7vw,32px) 32px}
+button {font:inherit;color:inherit;background:none;padding:0;border:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+button:disabled {opacity:.45;cursor:default}
+header,.row,.options,#choices,.item>div+div {display:flex;align-items:center;justify-content:space-between;gap:10px}
+header {height:63px}
+#home {font-weight:760;font-size:20px;letter-spacing:-1px}
+#cart {font-size:13px;font-weight:550}
+b {width:20px;height:20px;border-radius:50%;background:#202225;color:white;display:grid;place-items:center;font-size:11px}
+.picture {background:radial-gradient(ellipse at 44% 19%,#f5f3ee,#dedbd5);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+#board {display:block;width:100%;height:clamp(160px,48vw,280px);object-fit:contain}
+#board.Iris {filter:hue-rotate(226deg)}
+#board.Mint {filter:hue-rotate(126deg)}
+.row {margin:19px 0 4px;font-weight:560}
+h1 {font-size:clamp(22px,5.5vw,30px);font-weight:655;letter-spacing:-1px}
+strong {font-size:19px;letter-spacing:-.5px;font-weight:620}
+p {color:#63646b;font-size:13px;line-height:1.6}
+.options {margin-top:18px;flex-wrap:wrap;gap:16px}
+#choices {gap:11px;margin-left:4px;min-height:32px}
+#choices button {width:23px;height:23px;border-radius:50%;background:#fc8d57;box-shadow:inset 0 0 0 1px #0001}
+#choices button:nth-child(2) {background:#a390fc}
+#choices button:nth-child(3) {background:#64c99e}
+#choices button[aria-pressed=true] {outline:1.6px solid #232326;outline-offset:3px}
+#variant {color:#52535a;font-size:12px;margin-left:4px}
+.cta {border-radius:8px;padding:0 20px;justify-content:center;background:#1d1f21;color:white;height:43px;font-weight:560;font-size:13px;gap:17px}
+.cta:hover {background:#35383d}
+.cta span {font-size:21px;font-weight:400}
+.line,details {border-bottom:1px solid #e1e2e4}
+.line {margin-top:22px}
+details p {padding-bottom:17px}
+summary {font-weight:560;font-size:13px;cursor:pointer;padding:16px 0;list-style:none}
+summary::after {content:'+';float:right}
+details[open] summary::after {content:'−'}
+label {display:block;margin:20px 0 0;font-size:13px;font-weight:540}
+small {float:right;color:#626268;font-weight:420}
+input {border:1px solid #d6d6d6;border-radius:8px;width:100%;margin:10px 0 0;padding:12px;font:inherit;background:white;color:#202124}
+#bag .back {margin:10px 0 18px;color:#52545a;font-size:13px}
+#items {padding-top:16px}
+.item {margin:0 0 12px;background:#f3f3f0;border-radius:10px;padding:14px;flex-wrap:wrap}
+.item button {width:30px;height:30px;border-radius:6px;background:white;justify-content:center;border:1px solid #dadad6}
+#shipping {margin:20px 0;padding:16px;background:#f1f1ed;border-radius:10px;color:#63646b;font-size:13px;line-height:1.6}
+#shipping span {color:#1d1e23;font-weight:580}
+.wide {width:100%;margin-bottom:8px}
+#simulate {margin-top:14px;font-size:13px;font-weight:600;color:#ab2e35;text-decoration:underline;text-underline-offset:3px}
+#failure {margin-top:12px;background:#ffe7e5;color:#892628;border-radius:7px;padding:12px}
+.delivery {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;border-top:1px solid #dedfe4;padding-top:14px}
+.delivery button {border:1px solid #ccd0d6;border-radius:7px;font-size:12px;font-weight:590;padding:9px 12px}
+.delivery #slow {background:#f2ecff;color:#573f95;border-color:#e3dafb}
+.delivery p {flex-basis:100%}
+#complete {text-align:center;padding:70px 0}
+.done {margin:0 auto 20px;border-radius:50%;font-size:38px;display:grid;place-items:center;width:78px;height:78px;background:#caf498}
+#complete p {margin:8px 0 24px}
+@media(max-width:380px) {.options .cta {width:100%}#variant {font-size:11px}}

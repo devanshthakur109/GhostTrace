@@ -1,0 +1,75 @@
+.recorder .title-line {margin-bottom:26px}
+.recorder .error {margin:0 0 16px}
+.record-actions,.recorder .panel-head h2,.record-note,.stream-tools {display:flex;align-items:center;gap:10px}
+.record-actions {flex-wrap:wrap;min-width:0}
+.choose-project {background:var(--panel);max-width:200px}
+.choose-project svg:first-child {left:13px}
+.record-actions .choose-project select {max-width:100%;padding-left:39px;text-overflow:ellipsis}
+.choose-project select:disabled {opacity:1;cursor:default}
+.primary.stop {background:#ff8985;color:#351319}
+.primary.stop:hover:enabled {background:#ffa3a0}
+.studio {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(326px,1fr);gap:21px}
+.studio .panel {display:flex;flex-direction:column;height:clamp(560px,calc(100dvh - 264px),730px)}
+.studio .panel-head {height:55px;flex-shrink:0;padding:0 19px}
+.studio h2 svg {color:var(--muted)}
+.demo-panel iframe {border:0;display:block;min-height:0;width:100%;flex:1;background:#fcfcfb}
+.demo-panel .square {margin-right:-8px}
+.record-note {flex-shrink:0;min-height:42px;justify-content:center;gap:8px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:9px 10px;text-align:center}
+.record-note svg {color:var(--accent)}
+.pill.stage {font-size:12px;padding:5px 10px}
+.stage.Ready {background:var(--soft);color:var(--muted)}
+.stage.Recording {color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.stage.Stopped {color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.readings {display:grid;grid-template-columns:1fr .88fr 1.14fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.readings div {padding:0 clamp(12px,1.45vw,25px)}
+.readings div+div {border-left:1px solid var(--line)}
+.readings span {display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.readings strong {font:clamp(17px,1.6vw,23px) var(--mono);letter-spacing:-.8px;white-space:nowrap}
+.readings small {font-size:12px;letter-spacing:0;color:var(--muted)}
+.waiting {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.waiting p {max-width:237px;font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.pulse-art {width:104px;height:104px;position:relative;display:grid;place-items:center;margin-bottom:23px;border:1px dashed var(--line);border-radius:50%;color:var(--accent)}
+.pulse-art::before,.pulse-art::after {position:absolute;inset:12px;content:'';border:1px solid var(--line);border-radius:50%}
+.pulse-art::after {inset:23px;border-color:color-mix(in srgb,var(--accent) 22%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.stream-tools {justify-content:space-between;padding:12px 18px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.stream-tools .sort {height:30px;font-size:12px;border-radius:7px}
+.stream-tools select {min-width:114px}
+.stream ol {list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overflow-anchor:none}
+.capture-event {display:flex;align-items:center;gap:11px;padding:11px 18px}
+.capture-event+.capture-event {border-top:1px solid var(--line)}
+.c-Neutral {--swatch:var(--muted);--ink:var(--muted)}
+.capture-event .project-icon {width:32px;height:32px;border-radius:8px}
+.capture-event .row-text {gap:3px}
+.capture-event strong {font-size:13px}
+.capture-event time {font:11px var(--mono);color:var(--muted)}
+.no-project {margin-top:24px}
+.no-project h3 {margin-top:18px}
+@media(min-width:951px) and (max-width:1140px) {
+  .studio {gap:14px;grid-template-columns:minmax(0,1.14fr) minmax(304px,1fr)}
+}
+@media(max-width:990px) {.record-actions{margin-top:7px}.studio .panel {height:595px}}
+@media(max-width:770px) {
+  .recorder .title-line>div {flex-basis:100%}
+  .recorder .title-line {gap:10px;margin-bottom:16px}
+  .studio {grid-template-columns:minmax(0,1fr);gap:16px}
+  .studio .panel {height:530px}
+  .studio .stream {height:444px}
+  .record-actions {width:100%;gap:8px}
+  .record-actions .choose-project {flex:1;max-width:100%;min-width:120px}
+  .record-actions .choose-project select {min-width:0;width:100%}
+  .record-actions button {padding:0 12px}
+  .studio .panel-head {height:50px}
+  .readings {padding:14px 0}
+}
+@media(max-width:435px) {
+  .record-actions:has(.subtle) .choose-project {flex-basis:100%}
+  .record-actions .primary {flex:0 0 auto}
+  .record-actions:has(.subtle) .primary {flex:auto}
+  .readings div {padding:0 9px}
+  .readings strong {font-size:16px}
+  .capture-event {padding:10px}
+}
+@media(max-width:355px) {
+  .recorder .record-actions .choose-project {flex-basis:100%}
+  .recorder .record-actions .primary {flex:auto}
+}

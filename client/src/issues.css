@@ -1,0 +1,130 @@
+.issues-board {--amber:#ffc482;--blue:#96beff;--mint:#6edbae;--hot:#ff969b}
+[data-theme=light] .issues-board {--amber:#99500b;--blue:#285fa7;--mint:#067053;--hot:#b52f38}
+.issues-board .title-line {margin-bottom:23px}
+.issues-board .title-line a {color:var(--accent);margin-left:4px}
+.issues-board .title-line a:hover {text-decoration:underline}
+.issues-board .error {margin:0 0 12px}
+.issues-board .sort {padding:0;font-size:13px;height:39px;min-width:0}
+.issues-board .sort select {min-width:0;max-width:100%;text-overflow:ellipsis;width:100%}
+.issue-actions,.issue-tabs,.issue-flags,.issue-foot,.status-tag,.priority-tag,.issue-stats,.editor-actions,.issue-subhead,.issue-sessions b,.note-label,.field-select,.returned {display:flex;align-items:center}
+.issue-actions {gap:9px;max-width:100%}
+.issue-actions .sort {min-width:165px;max-width:245px}
+.issue-actions .square {border:1px solid var(--line);width:39px;height:39px;background:var(--panel)}
+.issue-actions:empty {display:none}
+.issue-tabs {gap:25px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.issue-tabs button {height:45px;font-size:13px;font-weight:550;flex-shrink:0;color:var(--muted);border-bottom:2px solid transparent}
+.issue-tabs button:hover {color:var(--text)}
+.issue-tabs button:focus-visible,.issue-item:focus-visible {outline-offset:-3px}
+.issue-tabs button[aria-pressed=true] {color:var(--accent);border-color:currentColor}
+.issue-tabs span {font:11px var(--mono);padding:2px 7px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.issue-layout {display:grid;grid-template-columns:minmax(308px,1fr) minmax(0,1.49fr);gap:20px;align-items:start}
+.issue-tools {display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:16px}
+.issue-tools .entry {grid-column:1/-1;min-width:0;height:39px;font-size:13px;gap:9px}
+.issue-tools .entry input {width:100%;font-size:13px}
+.issue-tools .sort {height:35px;font-size:12px}
+.issue-tools .sort svg:first-child {left:10px}
+.issue-tools .sort:last-child select {padding-left:30px}
+.issue-tools .sort select {padding-right:24px}
+.issue-items {overflow:auto;max-height:max(400px,calc(100dvh - 415px));scrollbar-width:thin}
+.issue-item {width:100%;display:flex;align-items:stretch;flex-direction:column;gap:6px;text-align:left;border-top:1px solid var(--line);padding:17px 19px 16px}
+.issue-item:hover {background:var(--soft)}
+.issue-item[aria-current=true] {background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 3px 0 var(--accent)}
+.issue-flags,.issue-foot {justify-content:space-between;gap:8px;flex-wrap:wrap}
+.issue-item>strong {font-weight:590;letter-spacing:-.16px;font-size:14px;margin-top:5px;overflow-wrap:anywhere;line-height:1.42}
+.issue-source,.issue-foot,.issue-meta,.editor-actions>span,.issue-subhead,.issue-sessions details {color:var(--muted);font-size:12px;line-height:1.5}
+.issue-source {overflow-wrap:anywhere}
+.issue-foot {margin-top:6px;font-size:11px}
+.issue-foot time {font:10px var(--mono)}
+.issue-foot em {color:var(--amber);font-style:normal}
+.status-tag,.priority-tag {font-size:12px;font-weight:540;gap:6px}
+.status-0 {--tone:var(--blue)}
+.status-1,.rank-1 {--tone:var(--amber)}
+.status-2 {--tone:var(--mint)}
+.rank-0 {--tone:var(--hot)}
+.rank-2 {--tone:var(--blue)}
+.rank-3 {--tone:var(--muted)}
+.status-tag,.priority-tag {color:var(--tone)}
+.issue-item .status-tag {font-size:11px;border-radius:6px;padding:4px 7px;background:color-mix(in srgb,var(--tone) 10%,transparent)}
+.priority-tag span {display:flex;align-items:end;gap:2px}
+.priority-tag i {width:3px;height:5px;background:currentColor;border-radius:1px}
+.priority-tag i+i {height:9px}
+.priority-tag i:last-child {height:13px}
+.rank-2 i:last-child,.rank-3 i+i {opacity:.25}
+.editor-slot {min-width:0;scroll-margin-top:12px}
+.issue-editor {--pad:24px}
+.editor-top {padding:var(--pad);border-bottom:1px solid var(--line)}
+.issue-context {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.issue-context span {color:var(--accent);font-weight:550}
+.issue-editor h2 {font-size:clamp(19px,1.7vw,24px);font-weight:620;letter-spacing:-.6px;overflow-wrap:anywhere;margin:11px 0 6px}
+.issue-meta {font:12px var(--mono);overflow-wrap:anywhere}
+.issue-stats {gap:14px;font-size:12px;color:var(--muted);margin-top:18px;flex-wrap:wrap}
+.issue-stats strong {color:var(--text);font-weight:590}
+.issue-stats .subtle {margin-left:auto;color:var(--accent);height:34px;padding:0 12px;font-size:12px}
+.issue-editor form {padding:var(--pad)}
+.issue-fields {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:22px}
+.issue-fields label,.note-label {font-size:13px;font-weight:530}
+.field-select {border:1px solid var(--line);background:var(--input);border-radius:8px;height:42px;position:relative;justify-content:space-between;padding:0 13px;margin-top:9px}
+.field-select select {position:absolute;inset:0;width:100%;opacity:0}
+.field-select:focus-within,.issue-editor textarea:focus {outline:2px solid var(--accent);outline-offset:1px}
+.field-select>svg,.note-label svg {color:var(--muted);pointer-events:none}
+.note-label {gap:7px;margin-bottom:9px}
+.note-label span {margin-left:auto;font:11px var(--mono);color:var(--muted)}
+.issue-editor textarea {display:block;width:100%;resize:vertical;min-height:119px;padding:13px 14px;font:inherit;font-size:13px;line-height:1.65;background:var(--input);border:1px solid var(--line);border-radius:9px;color:var(--text)}
+.issue-editor textarea::placeholder {color:var(--muted)}
+.editor-actions {gap:13px;margin-top:18px;flex-wrap:wrap}
+.editor-actions>span {margin-right:auto}
+.editor-actions button {font-size:12px}
+.editor-actions button:disabled {cursor:default;opacity:.55}
+.editor-actions .discard {color:var(--muted)}
+.editor-actions .discard:hover {color:var(--text)}
+.issue-sessions {border-top:1px solid var(--line);padding:18px var(--pad)}
+.issue-subhead {gap:8px;font-size:11px}
+.issue-sessions details {margin-top:12px}
+.issue-sessions summary {cursor:pointer;font-weight:550;color:var(--text)}
+.issue-sessions details button {width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0 6px;margin-top:6px}
+.issue-sessions details button:hover,.issue-sessions b {color:var(--accent)}
+.issue-sessions b {gap:4px}
+.issue-sessions details span {font:11px var(--mono)}
+.issue-conflict,.returned {background:color-mix(in srgb,var(--amber) 8%,transparent);padding:13px;border-radius:8px;color:var(--amber);gap:8px;font-size:12px;line-height:1.5}
+.returned {margin:0 0 18px}
+.issue-conflict {margin-top:12px}
+.issue-conflict p {color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}
+.issue-conflict button {height:31px;margin-right:6px;padding:0 10px;font-size:12px}
+.issues-board .empty svg {color:var(--accent);margin-bottom:12px}
+@media(max-width:1110px) {
+  .issue-layout {gap:14px;grid-template-columns:minmax(280px,1fr) minmax(0,1.32fr)}
+  .issue-editor {--pad:18px}
+  .issue-tools {padding:13px}
+  .issue-tools .sort select {padding-left:9px}
+  .issue-item {padding:15px}
+  .issue-stats {gap:9px}
+}
+@media(max-width:840px) {
+  .issue-layout {grid-template-columns:minmax(0,1fr)}
+  .issue-items {max-height:285px}
+  .issue-tabs {gap:18px}
+  .issues-board .title-line>div:first-child {flex-basis:100%}
+}
+@media(max-width:540px) {
+  .issues-board .title-line {margin-bottom:11px}
+  .issue-actions .sort {min-width:0;flex:auto;max-width:none}
+  .issue-tabs {gap:5px;justify-content:space-between;margin-bottom:14px}
+  .issue-tabs button {gap:4px;font-size:11px}
+  .issue-tabs span {padding:2px 4px;font-size:10px}
+  .issue-items {max-height:245px}
+  .issue-editor {--pad:15px}
+  .issue-fields {gap:8px}
+  .field-select {padding:0 9px}
+  .issue-stats .subtle {margin:0}
+  .issue-stats {justify-content:space-between}
+  .editor-actions {gap:10px}
+  .editor-actions>span {flex-basis:100%}
+  .editor-actions .primary {margin-left:auto}
+  .issue-subhead {font-size:10px}
+}
+@media(max-width:365px) {
+  .issue-tabs span {display:none}
+  .issue-fields {grid-template-columns:1fr}
+  .issue-tools .sort:last-child select {padding-left:8px}
+  .issue-tools .sort svg:first-child {display:none}
+}

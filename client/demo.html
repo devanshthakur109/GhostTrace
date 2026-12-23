@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Keyform · Local demo</title>
+  </head>
+  <body>
+    <header>
+      <button id="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 3h6v18H1zM9 12l8-9h7l-8 9 8 9h-7z"/></svg>Keyform</button>
+      <button id="cart"><svg width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14l1 12H2zM7 8V5a3 3 0 016 0v3"/></svg>Cart <b id="quantity">0</b></button>
+    </header>
+    <main>
+      <div id="product">
+        <div class="picture"><img id="board" alt="Orbit 65 mechanical keyboard" src="/board.svg"></div>
+        <div class="row"><h1>Orbit 65</h1><strong>₹4,999</strong></div>
+        <p>Wireless mechanical keyboard</p>
+        <div class="options">
+          <div id="choices" aria-label="Keyboard color">
+            <button aria-label="Apricot" aria-pressed="true"></button>
+            <button aria-label="Iris" aria-pressed="false"></button>
+            <button aria-label="Mint" aria-pressed="false"></button>
+            <span id="variant">Apricot</span>
+          </div>
+          <button class="cta" id="add">Add to cart <span>+</span></button>
+        </div>
+        <div class="line"></div>
+        <details><summary>Product details</summary><p>Compact 65% layout, quiet tactile switches and a detachable USB-C cable.</p></details>
+        <details><summary>Delivery &amp; returns</summary><p>This is a local store demo. No orders are sent and no payments are collected.</p></details>
+        <label>Gift message <small>Masked in recording</small><input id="note" type="text" placeholder="Try typing a sample message" maxlength="100" autocomplete="off"></label>
+      </div>
+      <div id="bag" hidden>
+        <button class="back">← Back to product</button>
+        <h1>Your cart</h1>
+        <div id="items"></div>
+        <div class="line"></div>
+        <div class="row">Subtotal<strong id="total"></strong></div>
+        <div class="rr-block" id="shipping"><span>Demo address</span><br>17 Example Street, Test City</div>
+        <button class="cta wide" id="order">Place demo order</button>
+        <p>Demo only. No charges or shipping.</p>
+        <button id="simulate">Simulate failure</button>
+        <div id="failure" role="status" hidden>Checkout unavailable. Your cart is saved.</div>
+        <div class="delivery">
+          <button id="estimate">Check delivery</button>
+          <button id="slow">Simulate slow API</button>
+          <p id="result" role="status" hidden></p>
+        </div>
+      </div>
+      <div id="complete" hidden>
+        <div class="done">✓</div>
+        <h1>Demo order complete</h1><p>No payment was made.</p>
+        <button class="cta back">Continue shopping</button>
+      </div>
+    </main>
+    <script type="module" src="/src/demo/store.ts"></script>
+  </body>
+</html>

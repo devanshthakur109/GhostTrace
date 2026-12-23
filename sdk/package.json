@@ -1,0 +1,16 @@
+{
+  "name": "ghosttrace-sdk",
+  "version": "0.11.0",
+  "description": "Opt-in, local-first browser interaction recording",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./ghosttrace.js": "./dist/ghosttrace.js"
+  },
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/privacy.d.ts", "dist/ghosttrace.js", "THIRD_PARTY.txt"]
+}

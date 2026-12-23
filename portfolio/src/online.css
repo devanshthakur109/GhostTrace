@@ -1,0 +1,10 @@
+.tour {background:radial-gradient(circle at 92% 18%,#33452d,transparent 53%),#19211a;padding:clamp(22px,3vw,38px);border:1px solid #394d33;border-radius:16px;margin-bottom:24px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;color:#fff}
+.tour h2 {font-size:clamp(24px,2.5vw,36px);letter-spacing:-.04em;margin:13px 0}
+.tour small{color:#bcfa7b;font:12px var(--mono);text-transform:uppercase;letter-spacing:1.5px}
+.tour p {color:#d4dfd4;line-height:1.55;max-width:540px;font-size:16px}
+.tour a{margin-top:21px;height:42px;font-size:14px}
+.tour a+a{margin-left:16px;color:white}
+.tour svg{max-width:230px;width:18vw}
+.tour-note {color:var(--muted);font-size:14px;line-height:1.6;padding:20px 0 0}
+@media(max-width:800px){.tour{grid-template-columns:1fr}.tour svg{display:none}.tour a+a{margin-left:12px}}
+@media(max-width:460px){.tour a+a{display:flex;margin-left:0;margin-top:4px}.tour a{width:100%}}

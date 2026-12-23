@@ -1,0 +1,74 @@
+.privacy-page .title-line {margin-bottom:25px}
+.privacy-banner,.privacy-footer,.privacy-links,.privacy-footer>div,.masked-sample,.retention-state,.retention-preview span {display:flex;align-items:center;gap:9px}
+.privacy-banner {padding:21px 23px;border:1px solid color-mix(in srgb,var(--accent) 21%,var(--line));background:color-mix(in srgb,var(--accent) 4%,var(--panel));border-radius:14px;gap:16px;margin-bottom:20px}
+.privacy-banner .project-icon {width:44px;height:44px}
+.privacy-banner h2 {font-size:16px;letter-spacing:-.32px}
+.privacy-banner p,.privacy-footer p,.retention-options p,.exclude-row span span {font-size:13px;line-height:1.55;color:var(--muted);margin:5px 0 0;font-weight:400}
+.masked-sample {margin-left:auto;padding:12px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font:14px var(--mono);letter-spacing:3px;color:var(--accent)}
+.privacy-grid {display:grid;grid-template-columns:1.12fr 1fr;gap:20px}
+.privacy-grid .panel {display:flex;flex-direction:column}
+.privacy-grid .panel-head {flex-shrink:0}
+.privacy-grid .panel-head h2 {font-size:16px}
+.privacy-grid .more-private,.privacy-links a {color:var(--accent);font-size:13px;font-weight:550}
+.exclude-row {display:flex;width:100%;align-items:flex-start;justify-content:start;text-align:left;gap:15px;flex:1;padding:21px 22px}
+.exclude-row:hover {background:var(--soft)}
+.exclude-row:focus-visible {outline-offset:-4px}
+.exclude-row+button {border-top:1px solid var(--line)}
+.exclude-row svg {flex-shrink:0;color:var(--muted);margin-top:1px}
+.exclude-row strong {font-size:14px;font-weight:560;display:block}
+.exclude-row span span {display:block}
+.exclude-row i {width:38px;height:22px;border-radius:15px;background:var(--faint);flex-shrink:0;padding:3px;margin-left:auto}
+.exclude-row i::before {content:'';display:block;width:16px;height:16px;background:var(--surface);border-radius:50%}
+.exclude-row[aria-checked=true] i {background:var(--primary)}
+.exclude-row[aria-checked=true] i::before {transform:translateX(16px);background:var(--buttontext)}
+.exclude-row[aria-checked=true] svg {color:var(--accent)}
+.retention-state {font-size:12px;color:var(--muted);gap:5px}
+.retention-options {padding:23px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;flex:1}
+.retention-options h3 {font-size:14px;font-weight:550}
+.periods {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:4px;gap:3px}
+.periods button {height:34px;font-size:13px;font-weight:520;color:var(--muted);border-radius:6px}
+.periods button:hover {background:var(--soft)}
+.periods button[aria-pressed=true] {color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--panel))}
+.retention-preview {padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:15px;font-size:13px}
+.retention-preview>div {display:flex;align-items:center;justify-content:space-between}
+.retention-preview span+span,.retention-preview>div:last-child {font-size:12px;color:var(--muted)}
+.retention-track {background:var(--line);height:7px;border-radius:5px;overflow:hidden}
+.retention-preview i {background:var(--accent);height:100%;border-radius:0}
+.retention-preview span i {width:8px;height:8px;border-radius:50%}
+.retention-preview span+span i,.retention-preview i+i {background:var(--danger)}
+.privacy-footer {justify-content:space-between;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}
+.privacy-footer p {max-width:490px;margin:0}
+.privacy-links {gap:24px;margin-top:20px}
+.privacy-page .notice {max-width:94vw;white-space:normal}
+.privacy-page dialog p {overflow-wrap:anywhere}
+.retention-dialog .dialog-actions {flex-wrap:wrap}
+@media(max-width:1140px) {
+  .privacy-grid {grid-template-columns:1fr 1fr;gap:14px}
+  .privacy-grid .panel-head {padding-inline:16px}
+  .exclude-row,.retention-options {padding:18px 16px;gap:12px}
+  .periods button {font-size:12px}
+}
+@media(max-width:1010px) and (min-width:901px),(max-width:760px) {
+  .privacy-grid {grid-template-columns:minmax(0,1fr)}
+  .privacy-banner {padding:16px;align-items:flex-start;gap:12px}
+  .masked-sample {display:none}
+  .privacy-footer {flex-wrap:wrap;gap:15px}
+  .privacy-grid .panel-head {height:auto;min-height:55px;flex-wrap:wrap;padding-block:12px}
+  .retention-preview {padding:13px}
+}
+@media(max-width:680px) {
+  .privacy-page .title-line>div {flex:1 0 100%}
+  .privacy-page .record-actions .choose-project {max-width:100%}
+}
+@media(max-width:420px) {
+  .privacy-grid .panel-head h2 {font-size:14px}
+  .privacy-grid .more-private,.retention-state {font-size:11px}
+  .periods {gap:1px}
+  .periods button {font-size:11px}
+  .exclude-row svg {display:none}
+  .privacy-page .record-actions {width:100%;flex-wrap:nowrap}
+  .privacy-page .record-actions .choose-project {min-width:0;flex:1}
+  .privacy-banner .project-icon {width:32px;height:32px}
+  .privacy-links {gap:12px;flex-wrap:wrap}
+  .privacy-footer .primary,.privacy-footer .subtle {padding-inline:12px}
+}

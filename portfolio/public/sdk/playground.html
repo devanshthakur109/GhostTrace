@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SDK playground · GhostTrace</title>
+<link rel="icon" href="/ghost.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0e10;color:#f2f5f2;font:15px system-ui,sans-serif;color-scheme:dark}
+header,.row,.brand,.buttons,label,.metrics,.log li{display:flex;align-items:center;gap:12px}
+header,.row,.log li{justify-content:space-between}
+header,main{width:min(970px,92%);margin:auto}
+header{height:78px;border-bottom:1px solid #292d31}
+.brand{font-size:20px;letter-spacing:-.8px;font-weight:700;gap:9px}
+.brand img{width:30px}
+small,footer,p,.log time{color:#a9afb2}
+h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.3px;margin:0}
+h2{font-size:17px;letter-spacing:-.4px;margin:0}
+p{font-size:14px;line-height:1.55;margin:7px 0 0}
+.row{margin:44px 0 24px;flex-wrap:wrap}
+.buttons{flex-wrap:wrap}#save{color:#bcfa7b}#view{color:#bcfa7b}#saveMessage{margin-bottom:16px}
+button,input{font:inherit;border:1px solid #353a40;color:#edf0f3;border-radius:8px;background:#1d2126}
+button{cursor:pointer;font-weight:600;font-size:14px;padding:11px 17px}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible{outline:2px solid #bafb79;outline-offset:3px}
+input{width:100%;padding:12px;background:#101214}
+input[type=checkbox]{width:16px;height:16px;accent-color:#bcfa7b}
+#start,#export{background:#bcfa7b;color:#13250e;border-color:transparent}
+#stop{background:#ff9790;color:#391014}
+.panel,.metrics{background:#141619;border:1px solid #2b2e32;border-radius:14px}
+.metrics{gap:0;padding:23px 0;margin-bottom:20px}
+.metrics div{padding:0 3%;flex:1}
+.metrics div+div{border-left:1px solid #2b2e32}
+.metrics span{display:block;color:#b4b8c1;font-size:13px}
+.metrics strong{font:24px ui-monospace,Consolas,monospace;display:block;margin-top:6px}
+#state{font:600 14px system-ui;color:#bcfa7b}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+.panel{padding:25px}
+label{font-size:13px;gap:6px}
+.block{display:block;margin:21px 0 8px}
+#add{margin-top:12px}
+#tasks{padding-left:20px;font-size:14px}
+#tasks li{margin-bottom:6px}
+label:has(input){border-top:1px solid #2b2e32;padding-top:17px;margin-top:24px}
+.log{padding:0;list-style:none;max-height:300px;overflow:auto;margin-bottom:0}
+.log li{font-size:13px;border-top:1px solid #292d31;padding:13px 0}
+.good{color:#bcfa7b}.bad{color:#ffac93}
+footer{font-size:13px;margin:22px 0 40px;line-height:1.6}
+@media(max-width:710px){.grid{grid-template-columns:1fr}.row{margin-top:26px}.metrics{flex-wrap:wrap;row-gap:18px}.metrics div{min-width:50%}.panel{padding:18px}header small{display:none}}
+</style>
+<script defer src="./portfolio.js"></script>
+<script defer src="./ghosttrace.js"></script>
+<script defer src="./session-store.js"></script>
+<script defer src="./playground.js"></script>
+</head>
+<body>
+<header data-gt-private><div class="brand"><img src="/ghost.svg" alt="">GhostTrace</div><small>JavaScript SDK · v0.11.0</small></header>
+<main>
+<div data-gt-private class="row">
+  <div><h1>SDK playground</h1><p>Record this test page and see how batches are delivered locally.</p></div>
+  <div class="buttons"><button id="start">Start recording</button><button hidden id="stop">Stop recording</button><button hidden id="save">Save session</button><a id="view" hidden href="/#/sessions">View sessions</a><button hidden id="export">Export JSON</button><button hidden id="reset">Reset</button></div>
+</div>
+<p id="saveMessage" aria-live="polite" hidden></p>
+<div class="metrics" data-gt-private>
+  <div><span>Status</span><strong id="state" role="status">Ready</strong></div>
+  <div><span>Events</span><strong id="count">0</strong></div>
+  <div><span>Batches delivered</span><strong id="delivered">0</strong></div>
+  <div><span>Retries</span><strong id="retries">0</strong></div>
+</div>
+<div class="grid">
+  <div class="panel">
+    <h2>Try an interaction</h2>
+    <p>Start recording, type a sample note and add a few tasks. Only the structure of the changes is recorded.</p>
+    <label class="block" for="note">Test note · masked</label>
+    <input id="note" maxlength="100" placeholder="Use sample text only" autocomplete="off">
+    <button id="add">+ Add a task</button>
+    <button id="slow">Simulate slow API</button>
+    <p id="timing" role="status" hidden></p>
+    <ul id="tasks"></ul>
+    <label data-gt-private><input type="checkbox" id="fail" checked>Simulate one failed delivery</label>
+  </div>
+  <div class="panel" data-gt-private>
+    <h2>Batch log</h2>
+    <p>Flush every 10 events or 2 seconds. Stop to send the final partial batch to the local callback.</p>
+    <ol class="log" id="log"><li>Waiting for the first batch…</li></ol>
+  </div>
+</div>
+<footer data-gt-private>Local test only. Stop and save to your signed-in project or export JSON before closing this tab.<br>Limit of 3 minutes, 5,000 events or 5 MiB per session.</footer>
+</main>
+</body></html>

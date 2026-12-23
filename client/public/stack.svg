@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 228" fill="none">
+ <defs>
+  <pattern id="grid" width="76" height="38" patternUnits="userSpaceOnUse">
+   <path d="M0 0 76 38M0 38 76 0" stroke="#a5ef92" stroke-opacity=".14" stroke-width=".75"/>
+   <circle cx="38" cy="19" r="1.1" fill="#c2fda5" fill-opacity=".34"/>
+  </pattern>
+  <linearGradient id="mask"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/></linearGradient>
+  <mask id="fade"><path fill="url(#mask)" d="M0 0h540v228H0z"/></mask>
+  <radialGradient id="aura"><stop stop-color="#a0ff58" stop-opacity=".29"/><stop offset="1" stop-color="#89ff44" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#29392d"/><stop offset=".04" stop-color="#172d21"/><stop offset=".45" stop-color="#223c29"/><stop offset=".5" stop-color="#345137"/><stop offset=".55" stop-color="#15271d"/><stop offset=".97" stop-color="#102318"/><stop offset="1" stop-color="#35513c"/>
+  </linearGradient>
+  <linearGradient id="face" x2="0.2" y2="1">
+   <stop stop-color="#446c3d"/><stop offset=".6" stop-color="#1c3725"/><stop offset="1" stop-color="#14251b"/>
+  </linearGradient>
+  <path id="roof" d="M-88 -5 -11 -44 Q0 -49 11 -44 L88 -5 Q98 0 88 5 L11 44 Q0 49 -11 44 L-88 5 Q-98 0 -88 -5Z"/>
+  <path id="side" d="M-93 0v14q0 3 5 5l77 39q11 5 22 0l77-39q5-2 5-5V0"/>
+  <filter id="glow" x="-50%" y="-90%" width="200%" height="290%"><feGaussianBlur stdDeviation="5"/></filter>
+  <g id="unit" stroke-linejoin="round">
+   <use href="#side" fill="url(#edge)" stroke="#668c5c"/>
+   <use href="#roof" fill="url(#face)" stroke="#93b882"/>
+   <use href="#roof" transform="scale(.91)" stroke="#89e869" stroke-opacity=".46"/>
+   <path d="M-75 18l2 1m6 3 2 1m6 3 2 1" stroke="#afff71" stroke-width="3" stroke-linecap="round"/>
+   <path d="M46 31l32-16" stroke="#a1e380" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <g id="pin">
+   <circle r="10" fill="#99ff4a" opacity=".48" filter="url(#glow)"/>
+   <circle r="3" fill="#c8ff91"/>
+  </g>
+ </defs>
+ <g mask="url(#fade)">
+  <path fill="url(#grid)" d="M0 0h540v228H0z"/>
+  <ellipse cx="300" cy="117" rx="236" ry="136" fill="url(#aura)"/>
+  <g stroke="#8ace64" stroke-width="1" stroke-linejoin="round">
+   <path d="m0 76 76 38h76l114 57m-76-171 38 19v19l57 29m267-35-96 48v26l-114 57M546 190h-90l-76-38M38 228l114-57h38l38-19" opacity=".7"/>
+   <path d="m38 19 152 76v19l76 38M418 0l-76 38v38m190 152-114-57v-19l-76-38M304 228v-38" opacity=".36"/>
+  </g>
+  <use href="#pin" x="152" y="114"/><use href="#pin" x="228" y="38"/>
+  <use href="#pin" x="456" y="80"/><use href="#pin" x="456" y="190"/>
+  <use href="#pin" x="152" y="171"/>
+ </g>
+ <g transform="translate(304 147)">
+  <use href="#roof" transform="translate(0 22) scale(1.11)" fill="#07170e" stroke="#79a164" stroke-opacity=".4" stroke-dasharray="4 4"/>
+  <use href="#unit"/>
+  <use href="#roof" y="-6" fill="#9aff54" stroke="#a3fa5e" filter="url(#glow)" opacity=".5"/>
+  <use href="#unit" y="-38"/>
+  <use href="#roof" y="-41" fill="#9aff54" stroke="#a3fa5e" filter="url(#glow)" opacity=".7"/>
+  <use href="#unit" y="-76"/>
+  <use href="#roof" y="-76" fill="#92ff45" fill-opacity=".09" stroke="#cfff9b" stroke-width="1.6"/>
+  <use href="#roof" y="-76" stroke="#aef878" stroke-width="4" filter="url(#glow)"/>
+  <g transform="matrix(1.16 .58 -1.16 .58 0 -100)">
+   <path fill="#c4ff82" fill-rule="evenodd" d="M2.5 37V19a17.5 17.5 0 0 1 35 0v18c0 2.8-2.7 3.6-4.9 2L28 35.5l-5.5 4.1q-2.5 1.9-5 0L12 35.5 7.4 39c-2.2 1.6-4.9.8-4.9-2Zm9-19a2.7 2.7 0 0 1 5.4 0v4a2.7 2.7 0 0 1-5.4 0zm11.6 0a2.7 2.7 0 0 1 5.4 0v4a2.7 2.7 0 0 1-5.4 0z"/>
+  </g>
+ </g>
+</svg>
