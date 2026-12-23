@@ -8,3 +8,4 @@
 .tour-note {color:var(--muted);font-size:14px;line-height:1.6;padding:20px 0 0}
 @media(max-width:800px){.tour{grid-template-columns:1fr}.tour svg{display:none}.tour a+a{margin-left:12px}}
 @media(max-width:460px){.tour a+a{display:flex;margin-left:0;margin-top:4px}.tour a{width:100%}}
+.workspace .stat small.storage-format {display:inline-block}

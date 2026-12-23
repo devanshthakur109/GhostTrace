@@ -11,6 +11,8 @@ import { Replay } from './replay.tsx'
 import example from './demo/failure.json?raw'
 import './sessions.css'
 
+const browserDemo = import.meta.env.MODE === 'portfolio'
+
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 const duration = (ms: number) => ms < 1000 ? ms + ' ms' : clock(ms)
 const size = (bytes: number) => bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MiB' :
@@ -86,7 +88,7 @@ export function Details({ id, projects, watching, back, close, removed, eventInd
   </dialog>
   if (!detail) return <dialog ref={dialog} className="session-detail" aria-label="Session details" onCancel={close}>
     <div className="dialog-header">
-      {error ? <p role="alert" className="error">{error}</p> : <p>Reading compressed events…</p>}
+      {error ? <p role="alert" className="error">{error}</p> : <p>Reading events…</p>}
       <button aria-label="Close session" onClick={close}><X size={19}/></button>
     </div>
   </dialog>
@@ -113,7 +115,7 @@ export function Details({ id, projects, watching, back, close, removed, eventInd
           <dt>Saved</dt><dd>{date.format(new Date(row.savedAt))}</dd>
           <dt>Stored batches</dt><dd>{row.batchCount}</dd>
           <dt>Original size</dt><dd>{size(row.originalBytes)}</dd>
-          <dt>Gzip size</dt><dd>{size(row.storedBytes)}</dd>
+          <dt>{browserDemo ? 'JSON size' : 'Gzip size'}</dt><dd>{size(row.storedBytes)}</dd>
         </dl>
       </>}
     {error && <p role="alert" className="error">{error}</p>}
@@ -199,7 +201,7 @@ export function Sessions({ projects, replayId }: { projects: Project[]; replayId
   const filtered = !!(project || format || issues)
   const pages = result ? Math.ceil(result.total / result.pageSize) : 0
   const ratio = result?.original ? Math.round((1 - result.stored / result.original) * 100) : 0
-  const savings = ratio > 0 ? ratio + '% smaller' : 'Gzip'
+  const savings = browserDemo ? 'JSON' : ratio > 0 ? ratio + '% smaller' : 'Gzip'
   return <div className="sessions">
     <div className="title-line">
       <div><h1>Sessions</h1><p>Saved on this device. <a className="example-replay" href="#/sessions/example/replay"><Play size={12} fill="currentColor"/>Example replay</a></p></div>
@@ -219,7 +221,7 @@ export function Sessions({ projects, replayId }: { projects: Project[]; replayId
       ].map(({label,value,icon: Icon,color}) => <div className={'panel stat c-' + color} key={color}>
         <span className="project-icon"><Icon size={20}/></span>
         <div><span>{label}</span><strong>{value ?? '—'}</strong></div>
-        {label === 'Storage used' && !!result?.total && <small>{savings}</small>}
+        {label === 'Storage used' && !!result?.total && <small className={browserDemo ? 'storage-format' : undefined}>{savings}</small>}
       </div>)}
     </div>
     <div className="session-tools">

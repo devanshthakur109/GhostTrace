@@ -2,7 +2,7 @@
 
 **Session replay and crash debugging for web apps.** Pick a failed request, jump to the matching point in a replay and inspect the UI changes and errors around it.
 
-[Open the interactive demo](https://ghosttrace-devansh-4f21.workspace-027574.chatgpt.site/) · [Replay a failed checkout](https://ghosttrace-devansh-4f21.workspace-027574.chatgpt.site/#/sessions/example/replay) · [Browser SDK](sdk/README.md) · [Local walkthrough](docs/walkthrough.md)
+[Open the interactive demo](https://ghosttrace-devansh109.workspace-027574.chatgpt.site/) · [Replay a failed checkout](https://ghosttrace-devansh109.workspace-027574.chatgpt.site/#/sessions/example/replay) · [Browser SDK](sdk/README.md) · [Local walkthrough](docs/walkthrough.md)
 
 ![GhostTrace overview showing the HTTP 503 checkout investigation](docs/images/overview.png)
 
@@ -71,6 +71,7 @@ flowchart LR
 | `npm run check` | TypeScript checks, SDK build, Vite build and Node tests |
 | `npm run test:ui` | Playwright flows on port 4318 with a separate in-memory database |
 | `npm run build:demo` | Static demo and standalone SDK playground |
+| `npm run test:demo` | Verify JSON labels, recording and replay on desktop and mobile after a demo build, including the redirect from `/demo.html` to `/demo` |
 
 Run the build before UI tests so the SDK downloads exist. On Windows the suite uses Microsoft Edge. On other platforms install Chromium with `npx playwright install chromium`.
 

@@ -17,7 +17,6 @@ await copyFile('portfolio/index.html',resolve(root,'index.html'))
 const store=resolve(root,'src/demo/store.ts')
 await writeFile(store,"import '../portfolio.js'\n"+await readFile(store,'utf8'))
 const labels={
-  'sessions.tsx':[['Reading compressed events','Reading events'],['Gzip size','JSON size'],["'Gzip'","'JSON'"]],
   'privacy.tsx':[['GhostTrace checks at startup and hourly while running','The demo checks on access']],
 }
 for (const [name,changes] of Object.entries(labels)) {
@@ -26,7 +25,7 @@ for (const [name,changes] of Object.entries(labels)) {
   for (const [from,to] of changes) source=source.replaceAll(from,to)
   await writeFile(path,source)
 }
-await build({root,configFile:false,plugins:[react()],build:{
+await build({root,mode:'portfolio',configFile:false,plugins:[react()],build:{
   outDir,emptyOutDir:true,rolldownOptions:{input:{main:resolve(root,'index.html'),demo:resolve(root,'demo.html')}}
 }})
 await build({configFile:false,publicDir:false,build:{

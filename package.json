@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node --watch server/index.ts",
     "build:demo": "npm run build:sdk && node portfolio/build.mjs",
+    "test:demo": "node portfolio/test.mjs",
     "preview:demo": "vite preview --outDir dist-demo --host 127.0.0.1 --port 4328 --strictPort",
     "start": "node server/index.ts --production",
     "typecheck": "tsc --noEmit && tsc -p server --noEmit",

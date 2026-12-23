@@ -33,7 +33,8 @@ function labelFor(event: eventWithTime) {
 
 // This entry runs exclusively in demo.html. The parent has no rrweb listeners.
 export function installRecorder(page: () => Page) {
-  if (window.parent === window || location.pathname !== '/demo.html') return
+  // Static hosts can redirect demo.html to the extensionless route.
+  if (window.parent === window || !['/demo.html','/demo','/demo/'].includes(location.pathname)) return
   // Vite's style tag IDs can include absolute filesystem paths in development.
   for (const style of document.querySelectorAll('style[data-vite-dev-id]')) {
     style.removeAttribute('data-vite-dev-id')

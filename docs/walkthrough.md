@@ -261,4 +261,4 @@ The first dependency installation needs internet access. Dependencies and fonts 
 
 Use a single running instance. Stop development before starting the built version. If port 4317 is busy, check the existing page first. Do not delete `.data` to resolve a port conflict.
 
-The local process embeds PostgreSQL through PGlite. There is no separate PostgreSQL TCP server or database password. Keep the local server on the laptop. The [public demo](https://ghosttrace-devansh-4f21.workspace-027574.chatgpt.site/) uses isolated browser storage and simulated requests.
+The local process embeds PostgreSQL through PGlite. There is no separate PostgreSQL TCP server or database password. Keep the local server on the laptop. The [public demo](https://ghosttrace-devansh109.workspace-027574.chatgpt.site/) uses isolated browser storage and simulated requests.
